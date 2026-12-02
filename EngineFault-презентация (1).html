@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Қозғалтқыш ақауын нейрондық желімен болжау</title>
+<style>
+:root{--bg:#0b0d10;--card:#14181d;--line:#262d36;--ink:#eef1f5;--mut:#98a2b0;--amb:#ffb020;--red:#ff5a4f;--grn:#3ddc84;--blu:#4db8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050607;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink)}
+#st{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:radial-gradient(1100px 650px at 88% 8%,#2c1c05 0,transparent 62%),var(--bg);overflow:hidden}
+.s{position:absolute;inset:0;padding:84px 110px;opacity:0;pointer-events:none;transition:opacity .5s}
+.s.on{opacity:1;pointer-events:auto}
+.a{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s;transition-delay:calc(var(--d,0)*1ms)}
+.s.on .a{opacity:1;transform:none}
+.eb{color:var(--amb);font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:104px;line-height:1.05;font-weight:800;letter-spacing:-3px;margin-top:20px}
+h2{font-size:68px;font-weight:800;letter-spacing:-1.5px;margin:10px 0 34px}
+.hl{color:var(--amb)}
+p,li{font-size:31px;line-height:1.4;color:#cfd6df}
+.lead{font-size:36px;max-width:1000px;margin-top:30px}
+.sm{font-size:25px;color:var(--mut)}
+b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 32px}
+.card h3{font-size:34px;margin-bottom:10px}
+.g{display:grid;gap:22px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.st{text-align:center;padding:22px}.st b{display:block;font-size:64px;color:var(--amb);line-height:1}.st span{font-size:24px;color:var(--mut)}
+.chip{display:inline-block;padding:10px 22px;border:1px solid var(--line);background:#181d23;border-radius:99px;font-size:26px;margin:0 10px 10px 0}
+.bar{height:24px;background:#222a33;border-radius:12px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;width:0;border-radius:12px;transition:width 1.5s .5s cubic-bezier(.2,.8,.2,1);background:var(--c,var(--amb))}
+.s.on .bar i{width:var(--w)}
+.row{display:flex;align-items:center;gap:18px}
+.row>div{flex:1}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:12px;background:var(--c)}
+.ar{font-size:54px;color:var(--amb)}
+table{width:100%;border-collapse:collapse;font-size:29px}
+th{color:var(--mut);font-weight:600;text-align:left;padding:10px 14px;font-size:24px}
+td{padding:12px 14px;border-top:1px solid var(--line)}
+.ok{color:var(--grn);font-weight:700}.no{color:var(--red);font-weight:700}
+.warn{border-color:#6b4a0c;background:#1d1708}
+.g1 .nd{transform:rotate(-135deg);transform-origin:260px 260px;transition:transform 2.6s cubic-bezier(.3,1.4,.4,1) .6s}
+.s.on .g1 .nd{transform:rotate(68deg)}
+.ring{stroke-dasharray:942.5;stroke-dashoffset:942.5;transition:stroke-dashoffset 1.8s .5s ease}
+.s.on .ring{stroke-dashoffset:var(--o)}
+.blink{animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.35}}
+#pg{position:absolute;left:0;top:0;height:6px;background:var(--amb);width:0;transition:width .5s;z-index:9}
+#ct{position:absolute;right:50px;bottom:28px;font-size:24px;color:var(--mut);z-index:9}
+#nb{display:none;position:absolute;left:0;right:0;bottom:0;padding:22px 110px;background:#000d;font-size:28px;line-height:1.4;z-index:10;color:#fff}
+body.nt #nb{display:block}
+</style>
+</head>
+<body>
+<div id="st">
+<div id="pg"></div><div id="ct"></div><div id="nb"></div>
+
+<!-- 1 · Тақырып -->
+<section class="s on">
+  <div style="position:absolute;left:110px;top:150px;width:1000px">
+    <div class="eb a">Нейрондық желі · Кейс-сессия</div>
+    <h1 class="a" style="--d:150">Қозғалтқыш <span class="hl">ақауын</span> нейрондық желі тауып береді</h1>
+    <p class="lead a" style="--d:400">Көліктің датчиктерінен алынған сандарға қарап, қозғалтқышта не бұзылғанын болжайтын бағдарлама.</p>
+    <div class="a" style="--d:650;margin-top:36px"><span class="chip">Python</span><span class="chip">TensorFlow / Keras</span><span class="chip">scikit-learn</span><span class="chip">Google Colab</span></div>
+    <p class="sm a" style="--d:850;margin-top:18px">Орындаған: <b>Мамыржан Д., Ержан М., Жиенбаев Е.</b></p>
+  </div>
+  <svg class="a g1" style="--d:300;position:absolute;left:1180px;top:200px" width="560" height="560" viewBox="0 0 520 520">
+    <circle cx="260" cy="260" r="245" fill="#12161b" stroke="#2a323c" stroke-width="4"/>
+    <g id="tk" stroke="#8b95a3"></g>
+    <g class="nd"><line x1="260" y1="260" x2="260" y2="75" stroke="#ff5a4f" stroke-width="8" stroke-linecap="round"/></g>
+    <circle cx="260" cy="260" r="20" fill="#2a323c" stroke="#ff5a4f" stroke-width="5"/>
+    <text x="260" y="360" fill="#98a2b0" font-size="26" text-anchor="middle">RPM × 1000</text>
+  </svg>
+  <div class="a blink" style="--d:900;position:absolute;left:1330px;top:790px;padding:14px 30px;border:3px solid var(--amb);border-radius:14px;color:var(--amb);font-size:30px;font-weight:800;letter-spacing:3px">CHECK ENGINE</div>
+  <aside hidden>Сәлеметсіздер ме! Менің жобам — көліктің қозғалтқышындағы ақауды нейрондық желі арқылы табу. Көліктің датчиктері көптеген сан береді. Біз соларды нейрондық желіге беріп, «қозғалтқышта не болып тұр?» деп сұраймыз. Ол төрт жауаптың бірін айтады.</aside>
+</section>
+
+<!-- Жоспар -->
+<section class="s">
+  <div class="eb a">Жұмыс жоспары</div>
+  <h2 class="a" style="--d:100">Жоба қандай қадамдардан тұрады?</h2>
+  <div class="g c4">
+    <div class="card a" style="--d:200"><b class="hl" style="font-size:54px">1</b><h3>Деректі жүктеу</h3><p class="sm">Дайын база GitHub-тан CSV файл болып алынды</p></div>
+    <div class="card a" style="--d:300"><b class="hl" style="font-size:54px">2</b><h3>Зерттеу</h3><p class="sm">Бос мән, әр ақау саны, график, көрсеткіштердің байланысы</p></div>
+    <div class="card a" style="--d:400"><b class="hl" style="font-size:54px">3</b><h3>Дайындау</h3><p class="sm">Сұрақ пен жауапты бөлу, 80/20, масштабтау</p></div>
+    <div class="card a" style="--d:500"><b class="hl" style="font-size:54px">4</b><h3>Желі құру</h3><p class="sm">14 → 128 → 64 → 4 нейрон</p></div>
+    <div class="card a" style="--d:600"><b class="hl" style="font-size:54px">5</b><h3>Оқыту</h3><p class="sm">30 epoch, графиктермен бақылау</p></div>
+    <div class="card a" style="--d:700"><b class="hl" style="font-size:54px">6</b><h3>Бағалау</h3><p class="sm">Accuracy, precision, recall, F1, confusion matrix</p></div>
+    <div class="card a" style="--d:800"><b class="hl" style="font-size:54px">7</b><h3>Болжау</h3><p class="sm">Жаңа көліктің ақауын табу</p></div>
+    <div class="card a" style="--d:900"><b class="hl" style="font-size:54px">8</b><h3>Форма</h3><p class="sm">Өз сандарыңызды енгізіп тексеру</p></div>
+  </div>
+  <p class="sm a" style="--d:1100;margin-top:30px">Бәрі Google Colab-та, Python тілінде жасалды. Модель файлға сақталды: car_predictive_maintenance.keras</p>
+  <aside hidden>Жоба сегіз қадамнан тұрады. Алдымен деректі жүктеп, зерттейміз. Сосын дайындаймыз, желіні құрып, оқытамыз. Одан кейін нәтижесін бағалап, жаңа көлікке қолданамыз. Соңында өз сандарымызды енгізетін форма жасадық.</aside>
+</section>
+
+<!-- 2 · Мәселе және идея -->
+<section class="s">
+  <div class="eb a">01 · Мәселе және идея</div>
+  <h2 class="a" style="--d:100">Неге бұл керек?</h2>
+  <div class="g c3">
+    <div class="card a" style="--d:250"><h3>Мәселе</h3><p>Қозғалтқыш бұзылғанда оны көзбен көру қиын. Ақау ұзаққа созылса, жөндеу қымбаттап, жанармай да көп кетеді.</p></div>
+    <div class="card a" style="--d:400"><h3>Идея</h3><p>Датчиктер қозғалтқыштың «жағдайын» сандармен жазады. Нейрондық желі сол сандардан ақауды өзі танып үйренеді.</p></div>
+    <div class="card a" style="--d:550"><h3>Мақсат</h3><p>Көрсеткіштерді енгізсең, бағдарлама ақау түрін, сенімділігін және не істеу керегін айтады.</p></div>
+  </div>
+  <div class="card a row" style="--d:800;margin-top:34px;padding:34px 40px;justify-content:center">
+    <div style="text-align:center"><b style="font-size:38px">14 көрсеткіш</b><p class="sm">RPM, CO, Lambda...</p></div><span class="ar">→</span>
+    <div style="text-align:center"><b style="font-size:38px" class="hl">Нейрондық желі</b><p class="sm">мысалдардан үйренген</p></div><span class="ar">→</span>
+    <div style="text-align:center"><b style="font-size:38px">4 жауап</b><p class="sm">қалыпты немесе 3 ақау</p></div>
+  </div>
+  <p class="sm a" style="--d:1000;margin-top:26px">Нейрондық желі — мың рет «көрсеткіштер → дұрыс жауап» мысалын көріп, заңдылықты өзі табатын бағдарлама.</p>
+  <aside hidden>Қозғалтқыш бұзылса, оны көзбен көру қиын. Бірақ датчиктер сандар жазып тұрады. Нейрондық желі — бұл мысалдарға қарап үйренетін бағдарлама. Біз оған көп мысал көрсетіп, сандардан ақауды тануды үйреттік.</aside>
+</section>
+
+<!-- 3 · Деректер -->
+<section class="s">
+  <div class="eb a">02 · Деректер</div>
+  <h2 class="a" style="--d:100">Нені оқыттық?</h2>
+  <div class="g c4">
+    <div class="card st a" style="--d:200"><b data-n="55999">0</b><span>жазба (жол)</span></div>
+    <div class="card st a" style="--d:280"><b data-n="14">0</b><span>көрсеткіш (баған)</span></div>
+    <div class="card st a" style="--d:360"><b data-n="4">0</b><span>жауап түрі</span></div>
+    <div class="card st a" style="--d:440"><b data-n="0">0</b><span>бос мән</span></div>
+  </div>
+  <div class="g c2" style="margin-top:26px">
+    <div class="card a" style="--d:550"><h3>Төрт жағдай</h3>
+      <p><span class="dot" style="--c:var(--grn)"></span><b>Normal</b> — қалыпты · 28,6 %</p><p class="sm" style="padding-left:30px">қозғалтқыш дұрыс жұмыс істеп тұр</p><div class="bar" style="margin:6px 0 12px"><i style="--w:28.6%;--c:var(--grn)"></i></div>
+      <p><span class="dot" style="--c:var(--red)"></span><b>Rich Mixture</b> — бай қоспа · 19,6 %</p><p class="sm" style="padding-left:30px">жанармай тым көп, ауа аз</p><div class="bar" style="margin:6px 0 12px"><i style="--w:19.6%;--c:var(--red)"></i></div>
+      <p><span class="dot" style="--c:var(--blu)"></span><b>Lean Mixture</b> — кедей қоспа · 26,8 %</p><p class="sm" style="padding-left:30px">ауа тым көп, жанармай аз</p><div class="bar" style="margin:6px 0 12px"><i style="--w:26.8%;--c:var(--blu)"></i></div>
+      <p><span class="dot" style="--c:var(--amb)"></span><b>Low Voltage</b> — төмен кернеу · 25,0 %</p><p class="sm" style="padding-left:30px">тұтандыру жүйесінде кернеу төмен</p><div class="bar" style="margin:6px 0 12px"><i style="--w:25%;--c:var(--amb)"></i></div>
+    </div>
+    <div class="card a" style="--d:700"><h3>14 көрсеткіш не туралы?</h3>
+      <p><b class="hl">Қозғалтқыш:</b> MAP (ауа қысымы), TPS (дроссель), Force (күш), Power (қуат), RPM (айналым), Speed (жылдамдық)</p><br>
+      <p><b class="hl">Жанармай:</b> шығын л/сағ және л/100 км</p><br>
+      <p><b class="hl">Түтін газы:</b> CO, HC, CO₂, O₂</p><br>
+      <p><b class="hl">Қоспа:</b> Lambda және AFR (ауа мен жанармай қатынасы)</p>
+    </div>
+  </div>
+  <aside hidden>Ағылшынша атаулардың мағынасы: Rich Mixture — бай қоспа, яғни жанармай көп. Lean Mixture — кедей қоспа, яғни жанармай аз, ауа көп. Low Voltage — төмен кернеу, тұтандыру жүйесінің электр мәселесі. Деректер ашық базадан алынды: 55 999 жазба, әрқайсысында 14 сан. Бос мән жоқ. Төрт жағдай бар: қалыпты жұмыс және үш ақау. Бәрі шамамен тең, сондықтан модель біреуін ғана жаттап алмайды. Көрсеткіштер төртке бөлінеді: қозғалтқыш, жанармай, түтін газы және қоспа.</aside>
+</section>
+
+<!-- 4 · Дайындау -->
+<section class="s">
+  <div class="eb a">03 · Деректерді дайындау</div>
+  <h2 class="a" style="--d:100">Модельге дейін не істедік?</h2>
+  <div class="g c2">
+    <div class="card a" style="--d:250"><h3>1 · Сұрақ пен жауапты бөлдік</h3><p><b>X</b> — 14 көрсеткіш (сұрақ). <b>y</b> — Fault бағаны (дұрыс жауап).</p></div>
+    <div class="card a" style="--d:400"><h3>2 · Оқыту мен тест</h3><p>Деректің 80 % модельді оқытуға, 20 % оны тексеруге. Тест деректерін модель бұрын көрмеген.</p></div>
+    <div class="card a" style="--d:550"><h3>3 · Масштабтау</h3><p>RPM — 2000–5000, ал Lambda — 0,7–1,1. Үлкен сандар «басып» кетпесін деп бәрін бір өлшемге келтірдік (StandardScaler).</p></div>
+    <div class="card a" style="--d:700"><h3>4 · Теңдей бөлу</h3><p><b>stratify</b> — әр жағдай оқыту мен тестте бірдей үлесте болады.</p></div>
+  </div>
+  <div class="card a" style="--d:900;margin-top:30px;padding:26px 32px">
+    <div class="row" style="gap:0;font-size:28px;font-weight:700"><div style="flex:80;background:var(--amb);color:#111;padding:16px;border-radius:14px 0 0 14px;text-align:center">Оқыту · 44 799 жазба (80 %)</div><div style="flex:20;background:var(--blu);color:#111;padding:16px;border-radius:0 14px 14px 0;text-align:center">Тест · 11 200 (20 %)</div></div>
+  </div>
+  <aside hidden>Алдымен деректі екіге бөлдік: 14 көрсеткіш — сұрақ, ақау түрі — жауап. Сосын 80 пайызымен модельді оқыттық, 20 пайызын тек тексеру үшін сақтадық. Көрсеткіштердің өлшемі әртүрлі, сондықтан оларды бір масштабқа келтірдік.</aside>
+</section>
+
+<!-- 5 · Модель -->
+<section class="s">
+  <div class="eb a">04 · Нейрондық желі</div>
+  <h2 class="a" style="--d:100">Модель қалай құрылған?</h2>
+  <div class="row" style="align-items:flex-start;gap:40px">
+    <div class="a" style="--d:250;flex:none">
+      <svg id="net" width="1000" height="470" viewBox="0 0 1000 470"></svg>
+    </div>
+    <div class="card a" style="--d:450;flex:1;padding:24px 28px">
+      <p><b class="hl">Dense</b> — нейрондар қабаты</p>
+      <p><b class="hl">ReLU</b> — үйренуге көмектеседі</p>
+      <p><b class="hl">Dropout 0,2</b> — жаттап алудан сақтайды</p>
+      <p><b class="hl">Softmax</b> — 4 жауаптың пайызын береді</p>
+    </div>
+  </div>
+  <div class="g c3" style="margin-top:20px">
+    <div class="card a" style="--d:650"><p><b>Adam</b> — қатеден үйренетін алгоритм</p></div>
+    <div class="card a" style="--d:750"><p><b>30 epoch</b> — деректі 30 рет қайталап көрді</p></div>
+    <div class="card a" style="--d:850"><p><b>10 436</b> параметр — желінің «есте сақтаған» сандары</p></div>
+  </div>
+  <aside hidden>Желі төрт қабаттан тұрады. Кіреберісте 14 нейрон, ортада 128 және 64, шығыста 4. Шығыстағы әр нейрон бір жағдайдың ықтималдығын береді. Dropout модельді жаттап алудан сақтайды. Оқыту 30 айналым болды.</aside>
+</section>
+
+<!-- Оқыту -->
+<section class="s">
+  <div class="eb a">04 · Оқыту</div>
+  <h2 class="a" style="--d:100">Оқыту кезінде не болды?</h2>
+  <div class="row" style="align-items:flex-start;gap:36px">
+    <div class="card a" style="--d:250;flex:none;padding:24px 28px">
+      <p class="sm" style="margin-bottom:8px">30 epoch бойы дәлдік</p>
+      <svg id="ch" width="960" height="500" viewBox="0 0 960 500"></svg>
+      <p class="sm"><span class="dot" style="--c:var(--amb)"></span>Оқыту&nbsp;&nbsp;&nbsp;<span class="dot" style="--c:var(--blu)"></span>Тексеру (validation)</p>
+    </div>
+    <div class="g" style="flex:1">
+      <div class="card a" style="--d:450"><h3 class="hl">Тез үйренді</h3><p>1-epoch-та дәлдік 69,7 %, ал 2-де 74,4 % болды.</p></div>
+      <div class="card a" style="--d:600"><h3 class="hl">Жаттап алған жоқ</h3><p>Оқыту мен тексеру сызықтары қатар жүр, демек модель жаңа деректе де сондай нәтиже береді.</p></div>
+      <div class="card warn a" style="--d:750"><h3 class="hl">Бірақ 75 %-да тоқтады</h3><p>Қате (loss) 0,55-тен 0,35-ке түсті де, 14-ші epoch-тан бастап өзгермеді.</p></div>
+    </div>
+  </div>
+  <p class="sm a" style="--d:950;margin-top:20px">Оқыту деректерінің 20 %-ы (барлығының 16 %-ы) қосымша тексеруге бөлінді.</p>
+  <aside hidden>Модель бірінші айналымда-ақ жақсы үйренді. Графикте оқыту және тексеру сызықтары қатар жүр, яғни модель жаттап алған жоқ. Бірақ дәлдік 75 пайыздан әрі өспеді. Бұл деректің өзінде екі ақауды ажырататын белгі аз екенін көрсетеді.</aside>
+</section>
+
+<!-- 6 · Нәтиже -->
+<section class="s">
+  <div class="eb a">05 · Нәтиже</div>
+  <h2 class="a" style="--d:100">Модель қаншалықты дәл?</h2>
+  <div class="row" style="align-items:flex-start;gap:40px">
+    <div class="a" style="--d:250;flex:none;text-align:center">
+      <svg width="420" height="420" viewBox="0 0 360 360"><circle cx="180" cy="180" r="150" fill="none" stroke="#222a33" stroke-width="28"/>
+      <circle class="ring" style="--o:233.2" cx="180" cy="180" r="150" fill="none" stroke="#ffb020" stroke-width="28" stroke-linecap="round" transform="rotate(-90 180 180)"/>
+      <text x="180" y="196" fill="#eef1f5" font-size="68" font-weight="800" text-anchor="middle" id="rg">75,26 %</text>
+      <text x="180" y="236" fill="#98a2b0" font-size="24" text-anchor="middle">жалпы дәлдік</text></svg>
+      <p class="sm"><span class="ok" data-n="8429">0</span> дұрыс · <span class="no" data-n="2771">0</span> қате<br>(11 200 тест жазбасынан)</p>
+    </div>
+    <div class="card a" style="--d:450;flex:1">
+      <table><tr><th>Жағдай</th><th>Дәлдігі</th><th>Тапқаны</th><th>Баланс</th></tr>
+      <tr><td>Normal</td><td class="ok">1,00</td><td class="ok">1,00</td><td class="ok">1,00</td></tr>
+      <tr><td>Rich Mixture</td><td class="ok">1,00</td><td class="ok">1,00</td><td class="ok">1,00</td></tr>
+      <tr><td>Lean Mixture</td><td class="no">0,58</td><td class="no">0,28</td><td class="no">0,38</td></tr>
+      <tr><td>Low Voltage</td><td class="no">0,50</td><td class="hl">0,78</td><td class="no">0,61</td></tr></table>
+      <p class="sm" style="margin-top:12px">Дәлдігі — «ақау» деген болжамның қаншасы дұрыс. Тапқаны — нақты ақаулардың қаншасы табылды.</p>
+    </div>
+  </div>
+  <div class="card warn a" style="--d:800;margin-top:24px;padding:22px 30px">
+    <p><b class="hl">Негізгі қорытынды:</b> Normal мен Rich Mixture мінсіз танылады. Ал Lean Mixture мен Low Voltage бір-біріне өте ұқсас, модель оларды шатастырады. Оқыту 2-ші айналымнан кейін-ақ өспей қалды, демек деректегі белгілер осы екеуін ажыратуға аз.</p>
+  </div>
+  <aside hidden>Жалпы дәлдік 75,26 пайыз. Нормалды жұмыс пен бай қоспаны модель жүз пайыз дәл табады. Қиыны — кедей қоспа мен төмен кернеу: олардың сандары бір-біріне ұқсас, сондықтан модель шатасады. Бұл жобаның ең қызық әрі ашық айтылатын нәтижесі.</aside>
+</section>
+
+<!-- Қате талдауы -->
+<section class="s">
+  <div class="eb a">05 · Нәтижені талдау</div>
+  <h2 class="a" style="--d:100">Модель қайда қателесті?</h2>
+  <div class="g c2">
+    <div class="card a" style="--d:250"><h3>Көрсеткіштер қарапайым тілмен</h3>
+      <p><b class="hl">Accuracy</b> — барлық болжамның қаншасы дұрыс</p>
+      <p><b class="hl">Precision</b> — «ақау» деген болжамның қаншасы шын</p>
+      <p><b class="hl">Recall</b> — нақты ақаулардың қаншасы табылды</p>
+      <p><b class="hl">F1</b> — екеуінің ортасы</p>
+    </div>
+    <div class="card a" style="--d:400"><h3>Қателер қайда?</h3>
+      <p><b>Normal</b> және <b>Rich Mixture</b> — қате жоқ</p>
+      <p>Барлық 2 771 қате тек <b class="hl">Lean Mixture</b> пен <b class="hl">Low Voltage</b> арасында болды</p>
+    </div>
+  </div>
+  <div class="card a" style="--d:600;margin-top:24px;padding:28px 34px">
+    <p><b>Lean Mixture</b> · 3 000 нақты</p>
+    <div class="row" style="gap:0;margin:8px 0 22px;font-size:25px;font-weight:700"><div style="flex:28;background:var(--grn);color:#111;padding:12px;border-radius:12px 0 0 12px;text-align:center">~840 дұрыс</div><div style="flex:72;background:var(--red);color:#111;padding:12px;border-radius:0 12px 12px 0;text-align:center">~2 160 Low Voltage деп қате аталды</div></div>
+    <p><b>Low Voltage</b> · 2 800 нақты</p>
+    <div class="row" style="gap:0;margin:8px 0 0;font-size:25px;font-weight:700"><div style="flex:78;background:var(--grn);color:#111;padding:12px;border-radius:12px 0 0 12px;text-align:center">~2 180 дұрыс</div><div style="flex:22;background:var(--red);color:#111;padding:12px;border-radius:0 12px 12px 0;text-align:center">~620 қате</div></div>
+  </div>
+  <p class="sm a" style="--d:850;margin-top:22px">Сандар шамамен: recall көрсеткішінен есептелді. Мүмкін шешімдер: көбірек белгі қосу, басқа модельмен (мысалы, Random Forest) салыстыру.</p>
+  <aside hidden>Екі жағдайды модель мінсіз табады. Барлық қате тек екі ақаудың арасында болды: кедей қоспа мен төмен кернеу. Нақты 3 мың кедей қоспаның шамамен 840-ын ғана дұрыс таныды, қалғанын төмен кернеу деп атады. Сандар шамамен, recall бойынша есептелген.</aside>
+</section>
+
+<!-- 7 · Қолдану және қорытынды -->
+<section class="s">
+  <div class="eb a">06 · Қолдану</div>
+  <h2 class="a" style="--d:100">Нақты көлікке қолданып көрдік</h2>
+  <div class="g c2">
+    <div class="card a" style="--d:250"><h3>Жаңа көлік: RPM 2100, Lambda 0,98, CO 1,1...</h3>
+      <p>Болжам: <b class="hl">Low Voltage</b></p>
+      <div class="bar"><i style="--w:50.15%"></i></div>
+      <p>Сенімділік: <b data-n="50.15" data-d="2" data-s=" %">0</b></p>
+      <p class="sm" style="margin-top:12px">Сенімділік төмен болғандықтан бағдарлама «қосымша диагностика қажет» деп ескертеді.</p>
+    </div>
+    <div class="card a" style="--d:400"><h3>Енгізу формасы (ipywidgets)</h3>
+      <p>• 14 өріс, әрқайсысына түсіндірме</p>
+      <p>• Мән оқыту диапазонынан тыс болса — ескертеді</p>
+      <p>• Әр жағдайдың пайызын және кеңесті көрсетеді</p>
+      <p>• «Кәсіби диагностиканы алмастырмайды»</p>
+    </div>
+  </div>
+  <div class="card a row" style="--d:600;margin-top:24px;padding:30px 34px;justify-content:center;gap:22px;text-align:center">
+    <div><b style="font-size:30px">Мәндерді енгіз</b><p class="sm">14 сан</p></div><span class="ar">→</span>
+    <div><b style="font-size:30px">Масштабтау</b><p class="sm">оқытудағыдай</p></div><span class="ar">→</span>
+    <div><b style="font-size:30px" class="hl">Модель болжайды</b><p class="sm">4 жауаптың пайызы</p></div><span class="ar">→</span>
+    <div><b style="font-size:30px">Кеңес</b><p class="sm">не тексерту керек</p></div>
+  </div>
+  <aside hidden>Нақты көлікке қолданғанда модель төмен кернеуді болжады, бірақ сенімділігі 50 пайыз ғана. Бағдарлама бұл жағдайда «қосымша диагностика керек» деп ескертеді. Форма мәндерді оқытудағыдай масштабтап, модельге береді де, нәтиже мен кеңесті көрсетеді.</aside>
+</section>
+
+<!-- Қорытынды -->
+<section class="s">
+  <div class="eb a">07 · Қорытынды</div>
+  <h2 class="a" style="--d:100">Не істедік, не білдік?</h2>
+  <div class="g c3">
+    <div class="card a" style="--d:250"><h3>Не істедік</h3><p>• 56 мың жазбаны зерттедік</p><p>• Нейрондық желі құрып, оқыттық</p><p>• Жаңа көлікке арналған форма жасадық</p></div>
+    <div class="card a" style="--d:400"><h3 class="ok">Не жақсы</h3><p>• Жалпы дәлдік 75,26 %</p><p>• Normal мен Rich Mixture — 100 %</p><p>• Сенімділік төмен болса, ескертеді</p></div>
+    <div class="card a" style="--d:550"><h3 class="no">Не әлсіз</h3><p>• Lean Mixture-тің recall-ы 0,28</p><p>• Lean мен Low Voltage шатасады</p><p>• Бұл кәсіби диагностиканы алмастырмайды</p></div>
+  </div>
+  <div class="card a" style="--d:750;margin-top:24px"><h3 class="hl">Әрі қарай</h3><p>Көбірек датчик белгісін қосу, басқа модельдермен салыстыру, форманы нақты қосымшаға (мысалы, RepairVision-ға) қосу.</p></div>
+  <p class="a hl" style="--d:1000;margin-top:34px;font-size:50px;font-weight:800;text-align:center">Назарларыңызға рақмет!</p>
+  <aside hidden>Қорытындылайық. Біз 56 мың жазбамен нейрондық желі оқыттық, жалпы дәлдік 75 пайыз болды. Екі жағдайды мінсіз табады, екеуін шатастырады. Әрі қарай белгі көбейтіп, басқа модельдермен салыстырамыз. Назарларыңызға рақмет!</aside>
+</section>
+</div>
+
+<script>
+(()=>{
+const S=[...document.querySelectorAll('.s')],st=document.getElementById('st'),pg=document.getElementById('pg'),ct=document.getElementById('ct'),nb=document.getElementById('nb');let c=-1;
+const fit=()=>st.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`;
+const f=(v,d)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+function count(e){const n=+e.dataset.n,d=+(e.dataset.d||0),t=performance.now();(function u(x){const p=Math.min(1,(x-t)/1300);e.textContent=f(n*(1-Math.pow(1-p,3)),d)+(e.dataset.s||'');if(p<1)requestAnimationFrame(u)})(t)}
+function show(i){i=Math.max(0,Math.min(S.length-1,i));if(i===c)return;S.forEach((s,j)=>s.classList.toggle('on',j===i));c=i;ct.textContent=(i+1)+' / '+S.length;pg.style.width=(i+1)/S.length*100+'%';nb.textContent=S[i].querySelector('aside').textContent;try{history.replaceState(null,'','#'+(i+1))}catch(e){}S[i].querySelectorAll('[data-n]').forEach(count)}
+// RPM белгілері
+let t='';for(let i=0;i<=18;i++){const a=(-135+i*15)*Math.PI/180,l=i%3?15:30,r1=222-l,r2=222;t+=`<line x1="${260+r1*Math.sin(a)}" y1="${260-r1*Math.cos(a)}" x2="${260+r2*Math.sin(a)}" y2="${260-r2*Math.cos(a)}" stroke-width="${i%3?2:4}"/>`}
+document.getElementById('tk').innerHTML=t;
+// Нейрондық желі сызбасы
+(()=>{const L=[[7,'Кіріс','14'],[8,'Жасырын','128'],[7,'Жасырын','64'],[4,'Шығыс','4']],X=[90,340,590,860],H=360,P=[];let h='';
+L.forEach(([n],k)=>P.push(Array.from({length:n},(_,j)=>[X[k],40+(H-20)*(j+.5)/n])));
+for(let k=0;k<3;k++)P[k].forEach(a=>P[k+1].forEach(b=>h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffb020" stroke-opacity=".13"/>`));
+const col=['#4db8ff','#ffb020','#ffb020','#3ddc84'];
+P.forEach((p,k)=>{p.forEach(q=>h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${k==3?20:15}" fill="#14181d" stroke="${col[k]}" stroke-width="3"/>`);h+=`<text x="${X[k]}" y="425" fill="#eef1f5" font-size="30" font-weight="700" text-anchor="middle">${L[k][2]}</text><text x="${X[k]}" y="458" fill="#98a2b0" font-size="22" text-anchor="middle">${L[k][1]}</text>`});
+document.getElementById('net').innerHTML=h})();
+// Оқыту графигі (нақты epoch нәтижелері)
+(()=>{const T=[0.6965, 0.7435, 0.7458, 0.7478, 0.7459, 0.7495, 0.7478, 0.7516, 0.7534, 0.748, 0.7478, 0.7481, 0.7507, 0.7513, 0.7495, 0.7492, 0.7487, 0.7518, 0.7461, 0.7515, 0.7506, 0.7538, 0.7537, 0.7529, 0.7499, 0.7529, 0.7484, 0.7484, 0.7494, 0.7489],V=[0.7441, 0.748, 0.7433, 0.7465, 0.7488, 0.7506, 0.7465, 0.7506, 0.7506, 0.7475, 0.7508, 0.7503, 0.7516, 0.7531, 0.7488, 0.7469, 0.7465, 0.7479, 0.7483, 0.7521, 0.7435, 0.7519, 0.7458, 0.7496, 0.7504, 0.746, 0.7491, 0.7512, 0.7471, 0.7429],w=930,h=400,x0=90,y0=20,mn=.69,mx=.76,X=i=>x0+i*(w-x0)/29,Y=v=>y0+(mx-v)/(mx-mn)*h,P=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');let h2='';
+[.69,.71,.73,.75].forEach(g=>h2+=`<line x1="${x0}" x2="${w}" y1="${Y(g)}" y2="${Y(g)}" stroke="#262d36"/><text x="${x0-12}" y="${Y(g)+8}" fill="#98a2b0" font-size="24" text-anchor="end">${Math.round(g*100)} %</text>`);
+h2+=`<path d="${P(T)}" fill="none" stroke="#ffb020" stroke-width="5"/><path d="${P(V)}" fill="none" stroke="#4db8ff" stroke-width="5"/>`;
+[1,10,20,30].forEach(e=>h2+=`<text x="${X(e-1)}" y="${y0+h+42}" fill="#98a2b0" font-size="24" text-anchor="middle">${e}</text>`);
+h2+=`<text x="${(x0+w)/2}" y="${y0+h+80}" fill="#98a2b0" font-size="24" text-anchor="middle">Epoch</text>`;
+document.getElementById('ch').innerHTML=h2})();
+addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' ')show(c+1);else if(k==='ArrowLeft'||k==='PageUp')show(c-1);else if(k==='Home')show(0);else if(k==='End')show(S.length-1);else if(k==='n'||k==='N')document.body.classList.toggle('nt');else if(k==='f'||k==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if(/^[1-9]$/.test(k))show(+k-1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(c+(d<0?1:-1));tx=null});
+addEventListener('click',e=>{if(e.clientX>innerWidth/2)show(c+1);else show(c-1)});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+</body>
+</html>
